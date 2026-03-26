@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alquiler — Román Guerra esq. Gutiérrez Ruiz, Maldonado</title>
+<meta name="description" content="Dos unidades independientes en alquiler en el centro de Maldonado, Uruguay. Apartamento de 2 dormitorios y casa de 3 dormitorios con carácter único.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --warm-50: #faf8f5;
+  --warm-100: #f3efe8;
+  --warm-200: #e8e0d4;
+  --warm-300: #d4c8b8;
+  --warm-400: #b8a690;
+  --warm-500: #9a856c;
+  --warm-600: #7a6650;
+  --warm-700: #5c4a3a;
+  --warm-800: #3d3128;
+  --warm-900: #231c16;
+  --accent: #b5734e;
+  --accent-dark: #954f2a;
+  --green-badge: #2d6a4f;
+  --white: #ffffff;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.08);
+  --shadow-md: 0 4px 12px rgba(0,0,0,.1);
+  --shadow-lg: 0 8px 30px rgba(0,0,0,.15);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--warm-800);
+  background: var(--warm-50);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── NAV ── */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(250,248,245,.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--warm-200);
+  transition: box-shadow .3s;
+}
+.nav.scrolled { box-shadow: var(--shadow-sm); }
+.nav-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px; height: 60px;
+}
+.nav-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.15rem; color: var(--warm-800);
+  text-decoration: none; white-space: nowrap;
+}
+.nav-links { display: flex; gap: 8px; list-style: none; }
+.nav-links a {
+  text-decoration: none; color: var(--warm-600);
+  font-size: .875rem; font-weight: 500; padding: 6px 14px;
+  border-radius: 20px; transition: all .2s;
+}
+.nav-links a:hover, .nav-links a.active {
+  background: var(--warm-200); color: var(--warm-800);
+}
+.nav-wa {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: #25d366; color: #fff; text-decoration: none;
+  font-size: .8rem; font-weight: 600; padding: 8px 16px;
+  border-radius: 20px; transition: background .2s;
+}
+.nav-wa:hover { background: #1fb855; }
+.nav-wa svg { width: 16px; height: 16px; fill: currentColor; }
+
+/* Mobile menu */
+.menu-toggle {
+  display: none; background: none; border: none; cursor: pointer;
+  padding: 8px; color: var(--warm-700);
+}
+.menu-toggle svg { width: 24px; height: 24px; }
+
+@media (max-width: 768px) {
+  .menu-toggle { display: block; }
+  .nav-links, .nav-wa-desktop {
+    display: none;
+  }
+  .nav.open .nav-links {
+    display: flex; flex-direction: column;
+    position: absolute; top: 60px; left: 0; right: 0;
+    background: var(--warm-50); border-bottom: 1px solid var(--warm-200);
+    padding: 16px 24px; gap: 4px;
+  }
+  .nav.open .nav-links a { padding: 10px 14px; font-size: 1rem; }
+}
+
+/* ── HERO ── */
+.hero {
+  position: relative; min-height: 85vh;
+  display: flex; align-items: flex-end;
+  overflow: hidden; margin-top: 60px;
+}
+.hero-img {
+  position: absolute; inset: 0;
+  background: url('img/exterior-02.jpg') center/cover no-repeat;
+}
+.hero-img::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(35,28,22,.85) 0%, rgba(35,28,22,.3) 50%, rgba(35,28,22,.1) 100%);
+}
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 1200px; margin: 0 auto; width: 100%;
+  padding: 60px 24px;
+}
+.hero-badge {
+  display: inline-block; background: var(--accent);
+  color: #fff; font-size: .75rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .08em;
+  padding: 6px 14px; border-radius: 20px; margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: #fff; line-height: 1.15; max-width: 700px;
+  margin-bottom: 16px;
+}
+.hero-sub {
+  color: rgba(255,255,255,.85); font-size: 1.1rem;
+  max-width: 500px; margin-bottom: 32px;
+}
+.hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  text-decoration: none; font-weight: 600; font-size: .95rem;
+  padding: 14px 28px; border-radius: 30px; transition: all .25s;
+  border: none; cursor: pointer;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+.btn-outline { background: rgba(255,255,255,.15); color: #fff; border: 1.5px solid rgba(255,255,255,.4); }
+.btn-outline:hover { background: rgba(255,255,255,.25); }
+.btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+/* ── SECTION ── */
+.section {
+  max-width: 1200px; margin: 0 auto;
+  padding: 80px 24px;
+}
+.section-header {
+  text-align: center; margin-bottom: 48px;
+}
+.section-label {
+  display: inline-block; font-size: .75rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .1em;
+  color: var(--accent); margin-bottom: 12px;
+}
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  color: var(--warm-900); margin-bottom: 12px;
+}
+.section-desc {
+  color: var(--warm-500); font-size: 1.05rem;
+  max-width: 550px; margin: 0 auto;
+}
+
+/* ── INTRO CARDS ── */
+.intro-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px; margin-top: 40px;
+}
+.intro-card {
+  background: var(--white); border-radius: var(--radius);
+  overflow: hidden; box-shadow: var(--shadow-sm);
+  transition: transform .25s, box-shadow .25s;
+  text-decoration: none; color: inherit;
+}
+.intro-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.intro-card-img {
+  height: 220px; background-size: cover; background-position: center;
+  position: relative;
+}
+.intro-card-body { padding: 24px; }
+.intro-card-body h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.35rem; margin-bottom: 8px;
+}
+.intro-card-body p { color: var(--warm-500); font-size: .9rem; }
+.intro-card-tag {
+  position: absolute; bottom: 12px; left: 12px;
+  background: var(--warm-800); color: #fff;
+  font-size: .7rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: .05em; padding: 5px 12px; border-radius: 16px;
+}
+
+/* ── UNIT SECTION ── */
+.unit-section { padding: 80px 0; }
+.unit-section:nth-child(even) { background: var(--warm-100); }
+.unit-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 24px;
+}
+.unit-header {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 16px; margin-bottom: 40px;
+}
+.unit-tag {
+  display: inline-block; font-size: .7rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .1em;
+  color: var(--accent); margin-bottom: 8px;
+}
+.unit-header h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+  color: var(--warm-900);
+}
+.price-badge {
+  background: var(--green-badge); color: #fff;
+  padding: 10px 22px; border-radius: 24px;
+  font-weight: 600; font-size: .95rem;
+  white-space: nowrap;
+}
+
+/* Features */
+.features-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px; margin-bottom: 40px;
+}
+.feature {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--white); padding: 16px;
+  border-radius: var(--radius-sm); box-shadow: var(--shadow-sm);
+}
+.feature-icon {
+  width: 40px; height: 40px; flex-shrink: 0;
+  background: var(--warm-100); border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+}
+.feature span { font-size: .9rem; font-weight: 500; color: var(--warm-700); }
+
+/* ── GALLERY ── */
+.gallery {
+  display: grid; gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-auto-rows: 200px;
+}
+.gallery-item {
+  border-radius: var(--radius-sm); overflow: hidden;
+  cursor: pointer; position: relative;
+}
+.gallery-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .4s;
+}
+.gallery-item:hover img { transform: scale(1.05); }
+.gallery-item.span-2 { grid-column: span 2; }
+.gallery-item.span-row { grid-row: span 2; }
+.gallery-caption {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 8px 12px;
+  background: linear-gradient(transparent, rgba(0,0,0,.6));
+  color: #fff; font-size: .75rem; font-weight: 500;
+  opacity: 0; transition: opacity .3s;
+}
+.gallery-item:hover .gallery-caption { opacity: 1; }
+
+@media (max-width: 600px) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 160px;
+  }
+  .gallery-item.span-2 { grid-column: span 1; }
+  .gallery-item.span-row { grid-row: span 1; }
+}
+
+/* ── NOTE ── */
+.unit-note {
+  margin-top: 24px; padding: 16px 20px;
+  background: var(--warm-200); border-radius: var(--radius-sm);
+  font-size: .875rem; color: var(--warm-600);
+  display: flex; align-items: flex-start; gap: 10px;
+}
+.unit-note svg { flex-shrink: 0; width: 18px; height: 18px; fill: var(--warm-500); margin-top: 2px; }
+
+/* ── LOCATION ── */
+.location-section {
+  background: var(--warm-800); color: #fff;
+  padding: 64px 24px; text-align: center;
+}
+.location-section h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.8rem; margin-bottom: 12px;
+}
+.location-section p {
+  color: rgba(255,255,255,.7); max-width: 500px;
+  margin: 0 auto 32px; font-size: 1rem;
+}
+.location-features {
+  display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;
+}
+
+.location-feat {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.location-feat-icon {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: rgba(255,255,255,.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+}
+.location-feat span { font-size: .85rem; color: rgba(255,255,255,.8); }
+
+/* ── CONTACT ── */
+.contact-section {
+  padding: 80px 24px; text-align: center;
+  background: var(--warm-50);
+}
+.contact-section h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: var(--warm-900); margin-bottom: 12px;
+}
+.contact-section p {
+  color: var(--warm-500); margin-bottom: 32px;
+  max-width: 450px; margin-left: auto; margin-right: auto;
+}
+.wa-btn-big {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: #25d366; color: #fff; text-decoration: none;
+  font-size: 1.1rem; font-weight: 600;
+  padding: 18px 36px; border-radius: 32px;
+  box-shadow: 0 4px 20px rgba(37,211,102,.3);
+  transition: all .25s;
+}
+.wa-btn-big:hover {
+  background: #1fb855; transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(37,211,102,.4);
+}
+.wa-btn-big svg { width: 22px; height: 22px; fill: currentColor; }
+.contact-phone {
+  margin-top: 20px; color: var(--warm-500); font-size: .9rem;
+}
+
+/* ── FOOTER ── */
+.footer {
+  text-align: center; padding: 32px 24px;
+  border-top: 1px solid var(--warm-200);
+  color: var(--warm-400); font-size: .8rem;
+}
+
+/* ── FLOATING WA ── */
+.wa-float {
+  position: fixed; bottom: 24px; right: 24px; z-index: 90;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: #25d366; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 16px rgba(37,211,102,.35);
+  transition: transform .2s;
+  text-decoration: none;
+}
+.wa-float:hover { transform: scale(1.1); }
+.wa-float svg { width: 28px; height: 28px; fill: currentColor; }
+
+/* ── LIGHTBOX ── */
+.lightbox {
+  display: none; position: fixed; inset: 0; z-index: 1000;
+  background: rgba(0,0,0,.92);
+  align-items: center; justify-content: center;
+}
+.lightbox.active { display: flex; }
+.lightbox img {
+  max-width: 90vw; max-height: 85vh;
+  object-fit: contain; border-radius: 8px;
+  user-select: none;
+}
+.lb-close {
+  position: absolute; top: 20px; right: 24px;
+  background: none; border: none; color: #fff;
+  font-size: 2rem; cursor: pointer; line-height: 1;
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+}
+.lb-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background: rgba(255,255,255,.15); border: none; color: #fff;
+  width: 48px; height: 48px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 1.4rem; transition: background .2s;
+}
+.lb-nav:hover { background: rgba(255,255,255,.3); }
+.lb-prev { left: 16px; }
+.lb-next { right: 16px; }
+.lb-caption {
+  position: absolute; bottom: 24px; left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255,255,255,.8); font-size: .85rem;
+  background: rgba(0,0,0,.5); padding: 8px 20px;
+  border-radius: 20px; white-space: nowrap;
+  max-width: 90vw; overflow: hidden; text-overflow: ellipsis;
+}
+.lb-counter {
+  position: absolute; top: 24px; left: 24px;
+  color: rgba(255,255,255,.6); font-size: .8rem;
+}
+
+@media (max-width: 600px) {
+  .lb-nav { width: 40px; height: 40px; font-size: 1.1rem; }
+  .lb-prev { left: 8px; }
+  .lb-next { right: 8px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Román Guerra & Gutiérrez Ruiz</a>
+    <button class="menu-toggle" onclick="document.getElementById('nav').classList.toggle('open')" aria-label="Menú">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <ul class="nav-links">
+      <li><a href="#apartamento">Apartamento</a></li>
+      <li><a href="#casa">Casa</a></li>
+      <li><a href="#ubicacion">Ubicación</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a href="https://wa.me/59892241198?text=Hola%2C%20me%20interesa%20el%20alquiler%20en%20Rom%C3%A1n%20Guerra%20esq.%20Guti%C3%A9rrez%20Ruiz%2C%20Maldonado." class="nav-wa nav-wa-desktop" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-img"></div>
+  <div class="hero-content">
+    <span class="hero-badge">En alquiler</span>
+    <h1>Dos unidades con carácter propio en el centro de Maldonado</h1>
+    <p class="hero-sub">Propiedad horizontal con entradas independientes, sin gastos comunes. Esquina de Román Guerra y Gutiérrez Ruiz.</p>
+    <div class="hero-ctas">
+      <a href="https://wa.me/59892241198?text=Hola%2C%20me%20interesa%20el%20alquiler%20en%20Rom%C3%A1n%20Guerra%20esq.%20Guti%C3%A9rrez%20Ruiz%2C%20Maldonado." class="btn btn-primary" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Consultar por WhatsApp
+      </a>
+      <a href="#apartamento" class="btn btn-outline">Ver las unidades</a>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section class="section">
+  <div class="section-header">
+    <span class="section-label">Propiedad horizontal</span>
+    <h2 class="section-title">Dos unidades independientes</h2>
+    <p class="section-desc">Cada unidad tiene su propia entrada, sin gastos comunes. Ubicadas en una esquina privilegiada del centro de Maldonado.</p>
+  </div>
+  <div class="intro-grid">
+    <a href="#apartamento" class="intro-card">
+      <div class="intro-card-img" style="background-image:url('img/apto-living-estufa.jpg')">
+        <span class="intro-card-tag">Unidad 1</span>
+      </div>
+      <div class="intro-card-body">
+        <h3>Apartamento &mdash; 2 dormitorios</h3>
+        <p>Entrada por Román Guerra. Living con estufa a leña y revestimiento de madera. Patio propio.</p>
+      </div>
+    </a>
+    <a href="#casa" class="intro-card">
+      <div class="intro-card-img" style="background-image:url('img/casa-estar-estufa.jpg')">
+        <span class="intro-card-tag">Unidad 2</span>
+      </div>
+      <div class="intro-card-body">
+        <h3>Casa &mdash; 3 dormitorios</h3>
+        <p>Entrada por Gutiérrez Ruiz. Piso damero original, estufa ornamental, parrillero y terraza amplia.</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- APARTAMENTO -->
+<section class="unit-section" id="apartamento">
+  <div class="unit-inner">
+    <div class="unit-header">
+      <div>
+        <span class="unit-tag">Unidad 1</span>
+        <h2>Apartamento</h2>
+      </div>
+      <span class="price-badge">Precio: Consultar</span>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature">
+        <div class="feature-icon">🚪</div>
+        <span>Entrada independiente por Román Guerra</span>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🛏️</div>
+        <span>2 dormitorios</span>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🔥</div>
+        <span>Living con estufa a leña</span>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🪵</div>
+        <span>Revestimiento de madera</span>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🍳</div>
+        <span>Cocina</span>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🚿</div>
+        <span>1 baño</span>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🌿</div>
+        <span>Patio</span>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📋</div>
+        <span>Sin gastos comunes</span>
+      </div>
+    </div>
+
+    <div class="gallery" id="gallery-apto">
+      <div class="gallery-item span-2" onclick="openLightbox('apto', 0)">
+        <img src="img/apto-exterior.jpg" alt="Fachada del apartamento por calle Román Guerra" loading="lazy">
+        <div class="gallery-caption">Fachada por Román Guerra</div>
+      </div>
+      <div class="gallery-item span-row" onclick="openLightbox('apto', 1)">
+        <img src="img/apto-living-estufa.jpg" alt="Living con estufa a leña y revestimiento de madera" loading="lazy">
+        <div class="gallery-caption">Living con estufa a leña</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('apto', 2)">
+        <img src="img/apto-living-entrada.jpg" alt="Living visto desde la entrada" loading="lazy">
+        <div class="gallery-caption">Living desde la entrada</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('apto', 3)">
+        <img src="img/apto-dormitorio1.jpg" alt="Dormitorio 1" loading="lazy">
+        <div class="gallery-caption">Dormitorio 1</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('apto', 4)">
+        <img src="img/apto-dormitorio2.jpg" alt="Dormitorio 2" loading="lazy">
+        <div class="gallery-caption">Dormitorio 2</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('apto', 5)">
+        <img src="img/apto-cocina.jpg" alt="Cocina" loading="lazy">
+        <div class="gallery-caption">Cocina</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('apto', 6)">
+        <img src="img/apto-bano.jpg" alt="Baño" loading="lazy">
+        <div class="gallery-caption">Baño</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('apto', 7)">
+        <img src="img/apto-bano-detalle.jpg" alt="Baño detalle" loading="lazy">
+        <div class="gallery-caption">Baño &mdash; detalle</div>
+      </div>
+    </div>
+
+    <div class="unit-note">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+      <span>Se alquila en su estado actual, sin refacciones previas.</span>
+    </div>
+  </div>
+</section>
+
+<!-- CASA -->
+<section class="unit-section" id="casa">
+  <div class="unit-inner">
+    <div class="unit-header">
+      <div>
+        <span class="unit-tag">Unidad 2</span>
+        <h2>Casa</h2>
+      </div>
+      <span class="price-badge">Precio: Consultar</span>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature">
+        <div class="feature-icon">🚪</div>
+        <span>Entrada independiente por Gutiérrez Ruiz</span>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🛏️</div>
+        <span>3 dormitorios amplios</span>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🔥</div>
+        <span>Estufa ornamental de hierro fundido</span>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">♟️</div>
+        <span>Piso damero original</span>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🏛️</div>
+        <span>Living con arco decorativo</span>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🍳</div>
+        <span>Cocina</span>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🚿</div>
+        <span>Baño completo</span>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🥩</div>
+        <span>Patio con parrillero</span>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🌅</div>
+        <span>Terraza amplia con vista</span>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📋</div>
+        <span>Sin gastos comunes</span>
+      </div>
+    </div>
+
+    <div class="gallery" id="gallery-casa">
+      <div class="gallery-item span-2" onclick="openLightbox('casa', 0)">
+        <img src="img/casa-exterior.jpg" alt="Fachada de la casa por Gutiérrez Ruiz" loading="lazy">
+        <div class="gallery-caption">Fachada por Gutiérrez Ruiz</div>
+      </div>
+      <div class="gallery-item span-row" onclick="openLightbox('casa', 1)">
+        <img src="img/casa-estar-estufa.jpg" alt="Estar con estufa ornamental y piso damero" loading="lazy">
+        <div class="gallery-caption">Estar con estufa y piso damero</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('casa', 2)">
+        <img src="img/casa-estufa-detalle.jpg" alt="Detalle de estufa ornamental de hierro fundido" loading="lazy">
+        <div class="gallery-caption">Estufa ornamental &mdash; detalle</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('casa', 3)">
+        <img src="img/casa-living-arco.jpg" alt="Living con arco decorativo" loading="lazy">
+        <div class="gallery-caption">Living con arco decorativo</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('casa', 4)">
+        <img src="img/casa-dormitorio1.jpg" alt="Dormitorio 1 amplio" loading="lazy">
+        <div class="gallery-caption">Dormitorio 1</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('casa', 5)">
+        <img src="img/casa-dormitorio2.jpg" alt="Dormitorio 2 con placard" loading="lazy">
+        <div class="gallery-caption">Dormitorio 2</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('casa', 6)">
+        <img src="img/casa-cocina.jpg" alt="Cocina" loading="lazy">
+        <div class="gallery-caption">Cocina</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('casa', 7)">
+        <img src="img/casa-bano.jpg" alt="Baño completo" loading="lazy">
+        <div class="gallery-caption">Baño completo</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('casa', 8)">
+        <img src="img/casa-lavadero.jpg" alt="Zona de lavadero" loading="lazy">
+        <div class="gallery-caption">Lavadero</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('casa', 9)">
+        <img src="img/casa-parrillero.jpg" alt="Parrillero en el patio" loading="lazy">
+        <div class="gallery-caption">Parrillero</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('casa', 10)">
+        <img src="img/casa-escalera-terraza.jpg" alt="Escalera de piedra hacia la terraza" loading="lazy">
+        <div class="gallery-caption">Escalera a la terraza</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('casa', 11)">
+        <img src="img/casa-terraza.jpg" alt="Terraza amplia con vista" loading="lazy">
+        <div class="gallery-caption">Terraza</div>
+      </div>
+    </div>
+
+    <div class="unit-note">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+      <span>Se alquila en su estado actual, sin refacciones previas.</span>
+    </div>
+  </div>
+</section>
+
+<!-- UBICACIÓN -->
+<section class="location-section" id="ubicacion">
+  <h2>Centro de Maldonado</h2>
+  <p>Esquina de Román Guerra y Gutiérrez Ruiz. Zona céntrica con acceso a todos los servicios.</p>
+  <div class="location-features">
+    <div class="location-feat">
+      <div class="location-feat-icon">🏙️</div>
+      <span>Zona céntrica</span>
+    </div>
+    <div class="location-feat">
+      <div class="location-feat-icon">🚌</div>
+      <span>Transporte cercano</span>
+    </div>
+    <div class="location-feat">
+      <div class="location-feat-icon">🏪</div>
+      <span>Comercios a pasos</span>
+    </div>
+    <div class="location-feat">
+      <div class="location-feat-icon">📐</div>
+      <span>Esquina</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contact-section" id="contacto">
+  <h2>Agendá una visita</h2>
+  <p>Escribinos por WhatsApp para coordinar una recorrida por las unidades o consultar disponibilidad y precio.</p>
+  <a href="https://wa.me/59892241198?text=Hola%2C%20me%20interesa%20el%20alquiler%20en%20Rom%C3%A1n%20Guerra%20esq.%20Guti%C3%A9rrez%20Ruiz%2C%20Maldonado." class="wa-btn-big" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Escribir por WhatsApp
+  </a>
+  <p class="contact-phone">+598 92 241 198</p>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  Alquiler &mdash; Román Guerra esq. Gutiérrez Ruiz, Centro, Maldonado, Uruguay.
+</footer>
+
+<!-- FLOATING WA -->
+<a href="https://wa.me/59892241198?text=Hola%2C%20me%20interesa%20el%20alquiler%20en%20Rom%C3%A1n%20Guerra%20esq.%20Guti%C3%A9rrez%20Ruiz%2C%20Maldonado." class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" onclick="closeLightbox()" aria-label="Cerrar">&times;</button>
+  <button class="lb-nav lb-prev" onclick="navLightbox(-1)" aria-label="Anterior">&#10094;</button>
+  <button class="lb-nav lb-next" onclick="navLightbox(1)" aria-label="Siguiente">&#10095;</button>
+  <img id="lb-img" src="" alt="">
+  <div class="lb-caption" id="lb-caption"></div>
+  <div class="lb-counter" id="lb-counter"></div>
+</div>
+
+<script>
+const galleries = {
+  apto: [
+    { src: 'img/apto-exterior.jpg', caption: 'Fachada por Román Guerra' },
+    { src: 'img/apto-living-estufa.jpg', caption: 'Living con estufa a leña' },
+    { src: 'img/apto-living-entrada.jpg', caption: 'Living desde la entrada' },
+    { src: 'img/apto-dormitorio1.jpg', caption: 'Dormitorio 1' },
+    { src: 'img/apto-dormitorio2.jpg', caption: 'Dormitorio 2' },
+    { src: 'img/apto-cocina.jpg', caption: 'Cocina' },
+    { src: 'img/apto-bano.jpg', caption: 'Baño' },
+    { src: 'img/apto-bano-detalle.jpg', caption: 'Baño — detalle' }
+  ],
+  casa: [
+    { src: 'img/casa-exterior.jpg', caption: 'Fachada por Gutiérrez Ruiz' },
+    { src: 'img/casa-estar-estufa.jpg', caption: 'Estar con estufa y piso damero' },
+    { src: 'img/casa-estufa-detalle.jpg', caption: 'Estufa ornamental — detalle' },
+    { src: 'img/casa-living-arco.jpg', caption: 'Living con arco decorativo' },
+    { src: 'img/casa-dormitorio1.jpg', caption: 'Dormitorio 1' },
+    { src: 'img/casa-dormitorio2.jpg', caption: 'Dormitorio 2' },
+    { src: 'img/casa-cocina.jpg', caption: 'Cocina' },
+    { src: 'img/casa-bano.jpg', caption: 'Baño completo' },
+    { src: 'img/casa-lavadero.jpg', caption: 'Lavadero' },
+    { src: 'img/casa-parrillero.jpg', caption: 'Parrillero' },
+    { src: 'img/casa-escalera-terraza.jpg', caption: 'Escalera a la terraza' },
+    { src: 'img/casa-terraza.jpg', caption: 'Terraza' }
+  ]
+};
+
+let currentGallery = null, currentIndex = 0;
+
+function openLightbox(gallery, index) {
+  currentGallery = gallery;
+  currentIndex = index;
+  showSlide();
+  document.getElementById('lightbox').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function navLightbox(dir) {
+  const len = galleries[currentGallery].length;
+  currentIndex = (currentIndex + dir + len) % len;
+  showSlide();
+}
+
+function showSlide() {
+  const item = galleries[currentGallery][currentIndex];
+  const img = document.getElementById('lb-img');
+  img.src = item.src;
+  img.alt = item.caption;
+  document.getElementById('lb-caption').textContent = item.caption;
+  document.getElementById('lb-counter').textContent = (currentIndex + 1) + ' / ' + galleries[currentGallery].length;
+}
+
+document.addEventListener('keydown', function(e) {
+  if (!document.getElementById('lightbox').classList.contains('active')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') navLightbox(-1);
+  if (e.key === 'ArrowRight') navLightbox(1);
+});
+
+document.getElementById('lightbox').addEventListener('click', function(e) {
+  if (e.target === this) closeLightbox();
+});
+
+// Touch swipe
+let touchStartX = 0;
+document.getElementById('lightbox').addEventListener('touchstart', function(e) {
+  touchStartX = e.changedTouches[0].screenX;
+}, { passive: true });
+document.getElementById('lightbox').addEventListener('touchend', function(e) {
+  const diff = touchStartX - e.changedTouches[0].screenX;
+  if (Math.abs(diff) > 50) navLightbox(diff > 0 ? 1 : -1);
+});
+
+// Nav scroll
+window.addEventListener('scroll', function() {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 10);
+});
+
+// Close mobile menu on link click
+document.querySelectorAll('.nav-links a').forEach(function(a) {
+  a.addEventListener('click', function() {
+    document.getElementById('nav').classList.remove('open');
+  });
+});
+</script>
+
+</body>
+</html>
